@@ -1,0 +1,3189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyNavy Quicker Links</title>
+  <style>
+    :root {
+      --bg: #e7ecf2;
+      --surface: #ffffff;
+      --surface-subtle: #f2f5f9;
+      --surface-hover: #e8eef7;
+      --border: #b6c3d4;
+      --border-strong: #8598b2;
+      --ink: #071324;
+      --ink-secondary: #32445c;
+      --ink-muted: #586b84;
+      --navy: #040e21;
+      --navy-mid: #0a1f44;
+      --navy-soft: #dce6f5;
+      --gold: #d6ca78;
+      --gold-dark: #8c8241;
+      --gold-soft: #f8f6e8;
+      --gold-border: #d5cc96;
+      --accent: #0f3a8a;
+      --accent-soft: #e6eefc;
+      --danger: #b91c1c;
+      --pin-color: #1f5594;
+      --pin-color-dark: #143c6b;
+      --pin-color-soft: #e6effa;
+      --pin-color-border: #9cb9dc;
+      --lock-fill: #9aa7b8;
+      --lock-stroke: #46556b;
+      --highlight-bg: #f2ebb0;
+      --highlight-ink: #071324;
+      --shadow-sm: 0 1px 2px rgba(4, 14, 33, 0.08);
+      --shadow-md: 0 2px 6px rgba(4, 14, 33, 0.14);
+      --radius-sm: 2px;
+      --radius-md: 3px;
+      --radius-lg: 4px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #030812;
+      --surface: #081224;
+      --surface-subtle: #0d1a33;
+      --surface-hover: #122445;
+      --border: #1d3559;
+      --border-strong: #325487;
+      --ink: #ecf2fa;
+      --ink-secondary: #a6b9d4;
+      --ink-muted: #768eb0;
+      --navy: #020712;
+      --navy-mid: #0d2652;
+      --navy-soft: #12284d;
+      --gold: #dad08e;
+      --gold-dark: #e8e0b2;
+      --gold-soft: rgba(218, 208, 142, 0.13);
+      --gold-border: rgba(218, 208, 142, 0.36);
+      --accent: #6da8ff;
+      --accent-soft: rgba(109, 168, 255, 0.16);
+      --danger: #f87171;
+      --pin-color: #69a3e8;
+      --pin-color-dark: #96c1f2;
+      --pin-color-soft: rgba(105, 163, 232, 0.16);
+      --pin-color-border: rgba(105, 163, 232, 0.42);
+      --lock-fill: #647996;
+      --lock-stroke: #b5c7df;
+      --highlight-bg: rgba(218, 208, 142, 0.28);
+      --highlight-ink: #ffffff;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: linear-gradient(180deg, #030a18 0%, #071936 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-disclaimer {
+      margin: 5px 0 0;
+      font-size: 0.74rem;
+      font-style: italic;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 740px;
+    }
+
+    .brand-disclaimer a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .brand-disclaimer a:hover {
+      color: #ffffff;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #eef3fa;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Sticky Command Bar */
+    .command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.94rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .search-meta {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-btn:hover {
+      background: var(--border);
+      color: var(--ink);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .view-btn:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .view-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .view-btn.active {
+      background: var(--gold);
+      color: #0b1420;
+      font-weight: 600;
+    }
+
+    /* Category Pills */
+    .pills-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 6px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .pill:hover {
+      border-color: var(--navy-mid);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09111d;
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-size: 0.72rem;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-pin {
+      border-color: var(--pin-color-border);
+      background: var(--pin-color-soft);
+      color: var(--pin-color-dark);
+    }
+
+    .pill-pin:hover {
+      border-color: var(--pin-color);
+      color: var(--pin-color-dark);
+      background: var(--pin-color-soft);
+    }
+
+    .pill-pin.active {
+      background: var(--pin-color);
+      border-color: var(--pin-color);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pill-pin.active {
+      background: var(--pin-color);
+      border-color: var(--pin-color);
+      color: #040b17;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 20px 0 48px;
+    }
+
+    /* Quick Strip (Pinned) */
+    .quick-panel {
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--navy-mid);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    [data-theme="dark"] .quick-panel {
+      border-top-color: var(--gold);
+    }
+
+    .quick-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quick-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .quick-panel-title svg {
+      color: var(--pin-color);
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .pin-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      transition: all 0.15s;
+      min-width: 0;
+    }
+
+    .pin-tile:hover {
+      border-color: var(--navy-mid);
+      background: var(--surface-hover);
+      box-shadow: 0 2px 0 var(--navy-mid);
+    }
+
+    [data-theme="dark"] .pin-tile:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 0 var(--gold);
+    }
+
+    .pin-tile-main {
+      display: block;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pin-tile-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-tile-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-tile-unpin {
+      border: none;
+      background: transparent;
+      color: var(--pin-color);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .pin-tile-unpin:hover {
+      opacity: 1;
+      background: var(--pin-color-soft);
+    }
+
+    /* Status & A-Z Jump Bar */
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .results-count strong {
+      color: var(--ink);
+    }
+
+    .az-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-bottom: 18px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .az-btn {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: all 0.12s;
+    }
+
+    .az-btn:hover:not(.disabled) {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .az-btn:hover:not(.disabled) {
+      background: var(--gold);
+      color: #09111d;
+    }
+
+    .az-btn.disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    .section-group {
+      margin-bottom: 28px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--navy-mid);
+    }
+
+    [data-theme="dark"] .section-header {
+      border-bottom-color: var(--border-strong);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-dot {
+      width: 4px;
+      height: 18px;
+      border-radius: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+    }
+
+    [data-theme="dark"] .section-title {
+      color: var(--ink);
+    }
+
+    /* Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+      cursor: pointer;
+    }
+
+    .link-card:hover {
+      border-color: var(--navy-mid);
+      box-shadow: 0 2px 0 var(--navy-mid);
+    }
+
+    [data-theme="dark"] .link-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 0 var(--gold);
+    }
+
+    .link-card.pinned {
+      border-left: 3px solid var(--pin-color);
+    }
+
+    .link-card.kb-active {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .link-card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .acronym-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      color: var(--navy-mid);
+      letter-spacing: 0.08em;
+    }
+
+    [data-theme="dark"] .acronym-tag {
+      color: #c2dafc;
+      border-color: var(--border-strong);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+      margin: -3px -6px 0 0;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .icon-btn.pinned-btn {
+      color: var(--pin-color);
+    }
+
+    .icon-btn.pinned-btn:hover {
+      color: var(--pin-color-dark);
+      background: var(--pin-color-soft);
+    }
+
+    .cac-lock {
+      position: relative;
+      width: 24px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .cac-lock[data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-foot-copy {
+      width: 26px;
+      height: 26px;
+      margin: -4px -5px -4px 0;
+    }
+
+    .card-desc {
+      margin: 7px 0 11px;
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-subtle);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .domain-pill {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .card-foot-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-mini {
+      font-size: 0.69rem;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    /* Dense List View */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: visible;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.2fr) minmax(240px, 2fr) minmax(140px, 0.8fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+    }
+
+    .list-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .list-row.pinned {
+      border-left: 3px solid var(--pin-color);
+      padding-left: 11px;
+    }
+
+    .list-row.kb-active {
+      background: var(--gold-soft);
+    }
+
+    .list-title-cell {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .list-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .list-row:hover .list-title {
+      color: var(--accent);
+    }
+
+    .list-desc {
+      font-size: 0.81rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-domain {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* Highlight */
+    mark {
+      background: var(--highlight-bg);
+      color: var(--highlight-ink);
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--ink-secondary);
+    }
+
+    .empty-state h3 {
+      margin: 10px 0 6px;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-mid);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #09111d;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Dialogs */
+    dialog {
+      width: min(480px, calc(100vw - 28px));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    dialog::backdrop {
+      background: rgba(7, 16, 30, 0.6);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .settings-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+    }
+
+    .settings-group h3 {
+      margin: 0 0 4px;
+      font-size: 0.86rem;
+    }
+
+    .settings-group p {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .settings-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--gold-border);
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .list-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+      }
+      .list-desc {
+        grid-column: 1 / -1;
+        white-space: normal;
+      }
+      .list-domain {
+        grid-column: 1 / 2;
+        text-align: left;
+      }
+      .list-actions {
+        grid-row: 1;
+        grid-column: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 14px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .pinned-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .command-bar, .masthead-actions, .card-actions, .list-actions, .quick-panel, .az-bar, footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .link-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <div>
+          <h1>MyNavy Quicker Links</h1>
+          <div class="brand-sub">
+            <span>Links last updated: 16DEC26</span>
+          </div>
+          <p class="brand-disclaimer">This is not an official US Navy website, and it is not endorsed by the Navy or DoD. It is simply a collection of links. The official MyNavy Quicklinks site can be accessed <a href="https://my.navy.mil/quick-links.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
+        </div>
+      </div>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn-header" id="themeToggleBtn" aria-label="Toggle dark mode">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" class="btn-header" id="settingsBtn" aria-label="Backup and settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Backup
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="command-bar">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search titles, acronyms, or descriptions…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search Navy Quicker Links"
+          />
+          <div class="search-meta">
+            <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="Clear search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="view-switcher" role="group" aria-label="Display layout">
+          <button type="button" class="view-btn active" data-view="grouped" title="Grouped by category">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Categories
+          </button>
+          <button type="button" class="view-btn" data-view="az" title="Alphabetical A to Z">
+            A–Z
+          </button>
+          <button type="button" class="view-btn" data-view="list" title="Compact dense list">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            Compact
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="quickPanel" class="quick-panel" hidden></section>
+    <nav class="pills-row" id="categoryPills" aria-label="Filter by category"></nav>
+    <div id="azBar" class="az-bar" hidden aria-label="Jump to letter"></div>
+    <div class="results-toolbar">
+      <div class="results-count" id="resultsCount" aria-live="polite"></div>
+    </div>
+    <div id="linksRoot"></div>
+  </main>
+
+  <!-- Backup / Settings Modal -->
+  <dialog id="settingsModal">
+    <div class="modal-head">
+      <h2>Backup &amp; Preferences</h2>
+      <button type="button" class="icon-btn" data-close-modal aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-group">
+        <h3>Export / Import Pinned Links</h3>
+        <p>Save your pinned links to a JSON file so you can move them between NMCI, NVD, and personal devices.</p>
+        <div class="settings-btns">
+          <button type="button" class="btn-primary" id="exportConfigBtn">Export JSON</button>
+          <button type="button" class="btn-secondary" id="importConfigBtn">Import JSON</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>Quick Maintenance</h3>
+        <p>Restore the default starter set of pinned links.</p>
+        <div class="settings-btns">
+          <button type="button" class="btn-secondary" id="resetPinsBtn">Restore Default Pins</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-primary" data-close-modal>Done</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Curated directory built from all 132 entries in embeded_links.json (129 unique URLs)
+    const CATEGORIES = [
+      "Pay, Travel & Admin",
+      "Career & Personnel",
+      "Training & Education",
+      "Workspace, IT & Directives",
+      "Health, Fitness & Safety",
+      "Family & Support",
+      "Navy Reserve",
+      "Fleet & Operational Tools"
+    ];
+
+    const DEFAULT_PIN_IDS = [
+      "navy-flank-speed",
+      "nsips",
+      "bupers-online",
+      "mypay",
+      "mynavy-assignment",
+      "defense-travel-system",
+      "navy-elearning",
+      "prims-dashboard"
+    ];
+
+    const OFFICIAL_LINKS = [
+      // === PAY, TRAVEL & ADMIN ===
+      {
+        id: "mypay",
+        name: "myPay",
+        acronym: "DFAS",
+        aliases: "LES pay stub W2 taxes allotments direct deposit pay statement",
+        category: "Pay, Travel & Admin",
+        desc: "View Leave and Earnings Statements (LES), W-2s, allotments, tax withholding, and direct deposit via DFAS.",
+        url: "https://mypay.dfas.mil/#/?utm_source=mnp%20public"
+      },
+      {
+        id: "nsips",
+        name: "Navy Standard Integrated Personnel System",
+        acronym: "NSIPS",
+        aliases: "NSIPS e-Leave RED/DA ESR leave request",
+        category: "Pay, Travel & Admin",
+        desc: "Navy Standard Integrated Personnel System for e-Leave, RED/DA, Electronic Service Record (ESR), and pay actions.",
+        url: "https://www.nsips.cloud.navy.mil/my.policy?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "defense-travel-system",
+        name: "Defense Travel System",
+        acronym: "DTS",
+        aliases: "TDY TAD travel orders voucher flights hotel GTCC",
+        category: "Pay, Travel & Admin",
+        desc: "Book official travel, submit TAD/TDY authorizations, and file travel vouchers.",
+        url: "https://dtsproweb.defensetravel.osd.mil/dts-app/pubsite/all/view/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "epar",
+        name: "Electronic Personnel Action Request",
+        acronym: "ePAR",
+        aliases: "ePAR personnel action request MNCC pay admin",
+        category: "Pay, Travel & Admin",
+        desc: "Submit and track electronic Personnel Action Requests for pay and personnel changes.",
+        url: "https://www.mn3p.navy.mil/web/career-planning/epar?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "sldcada",
+        name: "Standard Labor Data Collection and Distribution Application",
+        acronym: "SLDCADA",
+        aliases: "SLDCADA timecard civilian payroll leave attendance",
+        category: "Pay, Travel & Admin",
+        desc: "Standard Labor Data Collection and Distribution Application for civilian timecards and leave.",
+        url: "https://www.sldcada.dc3n.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "thrift-savings-plan",
+        name: "Thrift Savings Plan",
+        acronym: "TSP",
+        aliases: "retirement 401k investing contributions funds",
+        category: "Pay, Travel & Admin",
+        desc: "Manage federal retirement savings, fund allocations, loans, and beneficiaries.",
+        url: "https://www.tsp.gov/?utm_source=mnp%20public"
+      },
+      {
+        id: "blended-retirement-system",
+        name: "Blended Retirement System",
+        acronym: "BRS",
+        aliases: "DoD BRS retirement pension matching continuation pay",
+        category: "Pay, Travel & Admin",
+        desc: "Official DoD guidance, calculators, and resources for the Blended Retirement System.",
+        url: "https://militarypay.defense.gov/BlendedRetirement/?utm_source=mnp%20public"
+      },
+      {
+        id: "financial-readiness",
+        name: "Financial Readiness",
+        acronym: "FINRED",
+        aliases: "money budget personal finance banking savings",
+        category: "Pay, Travel & Admin",
+        desc: "DoD Office of Financial Readiness training, calculators, and money management resources.",
+        url: "https://finred.usalearning.gov/?utm_source=mnp%20public"
+      },
+      {
+        id: "personal-financial-support-program",
+        name: "Personal Financial Support Program",
+        acronym: "PFM",
+        aliases: "CNIC FFSP financial counselor budgeting debt",
+        category: "Pay, Travel & Admin",
+        desc: "Fleet & Family Support personal financial counseling, workshops, and money management tools.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Personal-Finances/?utm_source=mnp%20public"
+      },
+      {
+        id: "cppa-resources",
+        name: "Command Pay and Personnel Administrator Resources",
+        acronym: "CPPA",
+        aliases: "MyNavy HR CPPA PAYPERS MNCC admin clerk pay personnel support",
+        category: "Pay, Travel & Admin",
+        desc: "Learn about Command Pay/Personnel Administrator (CPPA) Pay and Personnel (PAYPERS) Support Services.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/MyNavy-Career-Center/Pers-Pay-Support/CPPA-Resources/?utm_source=mnp%20public"
+      },
+      {
+        id: "sops-pdfs",
+        name: "Pay, Personnel, and Travel Standard Operating Procedures – Document Library",
+        acronym: "SOPs",
+        aliases: "PDF PDFs MNCC CPPA procedures library standard operating procedures",
+        category: "Pay, Travel & Admin",
+        desc: "Downloadable PDF library of MyNavy Career Center pay, personnel, and travel SOPs.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/MyNavy-Career-Center/Pers-Pay-Support/CPPA-Resources/SOP-Library/?utm_source=mnp%20public"
+      },
+      {
+        id: "sops-sharepoint",
+        name: "Pay, Personnel, and Travel Standard Operating Procedures – SharePoint",
+        acronym: "SOPs",
+        aliases: "SharePoint Flank Speed MNCC CPPA procedures",
+        category: "Pay, Travel & Admin",
+        desc: "Flank Speed SharePoint repository for current MNCC Pay, Personnel, and Travel SOP documents.",
+        url: "https://flankspeed.sharepoint-mil.us.mcas-gov.us/sites/MyNavyHR_MNCC/Lists/SOP%20PDFs/AllItems.aspx?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "id-card-office-online",
+        name: "ID Card Office Online",
+        acronym: "IDCO",
+        aliases: "DoD RAPIDS CAC DEERS appointment sponsor dependent ID",
+        category: "Pay, Travel & Admin",
+        desc: "Schedule RAPIDS ID card appointments, update DEERS family info, and manage CAC sponsorship.",
+        url: "https://idco.dmdc.osd.mil/idco/?utm_source=mnp%20public"
+      },
+      {
+        id: "milconnect",
+        name: "milConnect",
+        acronym: "DEERS",
+        aliases: "DMDC benefits GI Bill transfer SGLI TEB",
+        category: "Pay, Travel & Admin",
+        desc: "Manage DoD benefits, DEERS records, TRICARE enrollment, and Post-9/11 GI Bill transfers.",
+        url: "https://milconnect.dmdc.osd.mil/milconnect/?utm_source=mnp%20public"
+      },
+      {
+        id: "nbis",
+        name: "National Background Investigation Services",
+        acronym: "NBIS",
+        aliases: "DCSA security clearance e-QIP eApp SF-86 vetting",
+        category: "Pay, Travel & Admin",
+        desc: "DCSA portal for personnel vetting, SF-86/eApp submissions, and security clearance processing.",
+        url: "https://www.dcsa.mil/Systems-Applications/National-Background-Investigation-Services-NBIS/?utm_source=mnp%20public"
+      },
+      {
+        id: "foreign-clearance-guide",
+        name: "Foreign Clearance Guide",
+        acronym: "FCG",
+        aliases: "APACS overseas travel international clearance passport visa",
+        category: "Pay, Travel & Admin",
+        desc: "Country-specific entry, theater, and aircraft/personnel clearance requirements for foreign travel.",
+        url: "https://apacs.milcloud.mil/fcg/index.html?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "tips-ncr",
+        name: "Transportation Incentive Program System – National Capital Region",
+        acronym: "TIPS NCR",
+        aliases: "TIPS mass transit benefit commuter metro Washington DC Pentagon",
+        category: "Pay, Travel & Admin",
+        desc: "Mass Transportation Benefit Program enrollment and management for the National Capital Region.",
+        url: "https://www.whs.mil/Mass-Transportation-Benefit-Program/?utm_source=mnp%20public"
+      },
+      {
+        id: "tips-outside-ncr",
+        name: "Transportation Incentive Program System – Outside National Capital Region",
+        acronym: "TIPS",
+        aliases: "TIPS mass transit commuter benefit",
+        category: "Pay, Travel & Admin",
+        desc: "Navy Transportation Incentive Program System for mass transit benefits outside the NCR.",
+        url: "https://tips.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+
+      // === CAREER & PERSONNEL ===
+      {
+        id: "sailor-homepage",
+        name: "Sailor Homepage",
+        acronym: "MNP",
+        aliases: "MyNavy Portal MNP dashboard quick links homepage",
+        category: "Career & Personnel",
+        desc: "Log in to view your personalized Sailor homepage.",
+        url: "https://www.mnp.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "bupers-online",
+        name: "Bureau of Naval Personnel Online",
+        acronym: "BOL",
+        aliases: "BUPERS Online BOL OMPF PRIMS evals fitrep advancement results official military personnel file",
+        category: "Career & Personnel",
+        desc: "Access OMPF, evaluation/FITREP continuity, advancement profile sheets, and BUPERS applications.",
+        url: "https://www.bol.navy.mil/bam/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mynavy-assignment",
+        name: "MyNavy Assignment",
+        acronym: "MNA",
+        aliases: "orders billets detailer PCS applications shore sea duty",
+        category: "Career & Personnel",
+        desc: "Search open billets, apply for orders, and communicate with detailers during PCS cycles.",
+        url: "https://mynavyassignment.dc3n.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mydata-etj",
+        name: "MyData & Electronic Training Jacket",
+        acronym: "ETJ",
+        aliases: "MyData ETJ MNP record training jacket awards NEC qualifications",
+        category: "Career & Personnel",
+        desc: "View your Electronic Training Jacket (ETJ), awards, NECs, and consolidated Sailor record in MNP.",
+        url: "https://www.mnp.navy.mil/group/my-record/mydata?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mycareer",
+        name: "MyCareer",
+        acronym: "MNP",
+        aliases: "MyNavy Portal MNP career planning advancement rating roadmap",
+        category: "Career & Personnel",
+        desc: "Central MyNavy Portal hub for career milestones, advancement, and personnel tools.",
+        url: "https://www.mnp.navy.mil/group/sailor-landing-page/mycareer?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mynavy-hr",
+        name: "MyNavy Human Resources",
+        acronym: "MyNavy HR",
+        aliases: "MyNavy HR MNHR NAVADMIN ALNAV policy career management NPC",
+        category: "Career & Personnel",
+        desc: "Official MyNavy HR hub for NAVADMINs, career policies, selection boards, and Sailor resources.",
+        url: "https://www.mynavyhr.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-personnel-command",
+        name: "Navy Personnel Command",
+        acronym: "NPC",
+        aliases: "PERS detailing boards records retirement separations",
+        category: "Career & Personnel",
+        desc: "Manpower, detailing, selection boards, and personnel administration guidance from NPC.",
+        url: "https://www.mynavyhr.navy.mil/Navy-Personnel-Command/?utm_source=mnp%20public"
+      },
+      {
+        id: "cway",
+        name: "Career Waypoints Sailor Self-Service",
+        acronym: "C-WAY",
+        aliases: "C-WAY reenlistment quota conversion rate change BOL",
+        category: "Career & Personnel",
+        desc: "Check Career Waypoints (C-WAY) reenlistment quotas, conversion options, and application status.",
+        url: "https://www.bol.navy.mil/cwaysailorselfservice/Landing/LandingPage.aspx?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "ndaws",
+        name: "Navy Department of Awards Web Service",
+        acronym: "NDAWS",
+        aliases: "NDAWS awards medals ribbons decorations NAM NCM citations",
+        category: "Career & Personnel",
+        desc: "Visit the MyNavy HR website for information and access to the Navy Department of Awards Web Service (NDAWS).",
+        url: "https://www.mynavyhr.navy.mil/Career-Management/Records-Management/Decorations-and-Medals/?utm_source=mnp%20public"
+      },
+      {
+        id: "navfit98a",
+        name: "Navy Fitness Report and Evaluation Software",
+        acronym: "NAVFIT98A",
+        aliases: "NAVFIT98A EVAL FITREP performance evaluation fitness report download",
+        category: "Career & Personnel",
+        desc: "Access NAVFIT98A software, instructions, and performance evaluation/FITREP resources.",
+        url: "https://www.mn3p.navy.mil/web/performance/overview?utm_source=mnp%20public"
+      },
+      {
+        id: "enlisted-advancement-profile-sheet",
+        name: "Enlisted Advancement Profile Sheet",
+        acronym: "EAPS",
+        aliases: "NEAS exam score advancement results cycle",
+        category: "Career & Personnel",
+        desc: "View your individual Navy-Wide Advancement Exam (NWAE) profile sheet and score breakdown.",
+        url: "https://neas.ncdc.navy.mil/Reports/ProfileSheetIndividual?utm_source=mnp%20private&utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "neas",
+        name: "Navy Enlisted Advancement System",
+        acronym: "NEAS",
+        aliases: "advancement exam ESO worksheets cycles",
+        category: "Career & Personnel",
+        desc: "Log in to NEAS for advancement exam administration, worksheets, and cycle tracking.",
+        url: "https://neas.ncdc.navy.mil/Login?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "advancement-bibliographies",
+        name: "Advancement Bibliographies",
+        acronym: "BIBS",
+        aliases: "study guide NWAE advancement exam topics Navy COOL",
+        category: "Career & Personnel",
+        desc: "Official rating-specific study bibliographies and reference lists for advancement exams.",
+        url: "https://www.cool.osd.mil/usn/develop_professionally/index.html?AdvancementBibliographies&utm_source=mnp%20public"
+      },
+      {
+        id: "aerr",
+        name: "Advancement Examination Readiness Review",
+        acronym: "AERR",
+        aliases: "Navy Advancement Center NAC exam writing panel",
+        category: "Career & Personnel",
+        desc: "Navy Advancement Center information and schedules for AERR exam-writing review panels.",
+        url: "https://www.mn3p.navy.mil/web/advancement-and-promotion/navy-advancement-center?utm_source=mnp%20public"
+      },
+      {
+        id: "ladr-oars",
+        name: "Learning and Development Roadmaps & Officer Rating Strategies",
+        acronym: "LaDR / OaRS",
+        aliases: "LaDR OaRS career path rating roadmap",
+        category: "Career & Personnel",
+        desc: "Learning and Development Roadmaps (LaDR) and Officer Rating Strategies (OaRS) by rating.",
+        url: "https://www.cool.osd.mil/usn/develop_professionally/index.html?UnderstandingYourLadr&utm_source=mnp%20public"
+      },
+      {
+        id: "milgears",
+        name: "MilGears",
+        acronym: "",
+        aliases: "MilGears career mapping credentials civilian transition skills COOL",
+        category: "Career & Personnel",
+        desc: "Personalized career discovery tool matching military experience to credentials and civilian jobs.",
+        url: "https://milgears.osd.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "career-counseling",
+        name: "Career Counseling",
+        acronym: "CCC",
+        aliases: "MyNavy HR Command Career Counselor retention CDB career development board",
+        category: "Career & Personnel",
+        desc: "Learn how Navy Career Counselors can help you develop and reach your career goals.",
+        url: "https://www.mynavyhr.navy.mil/Career-Management/Career-Counseling/?utm_source=mnp%20public"
+      },
+      {
+        id: "career-development-symposium",
+        name: "Career Development Symposium",
+        acronym: "CDS",
+        aliases: "MyNavy HR talent management symposium detailers",
+        category: "Career & Personnel",
+        desc: "Schedules and resources for MyNavy HR Career Development Symposium events.",
+        url: "https://www.mynavyhr.navy.mil/Career-Management/Talent-Management/CDS/?utm_source=mnp%20public"
+      },
+      {
+        id: "transition-assistance-program",
+        name: "Transition Assistance Program",
+        acronym: "TAP",
+        aliases: "DoN TAP separation retirement TGPS civilian job transition",
+        category: "Career & Personnel",
+        desc: "Transition workshops, capstone requirements, and career readiness for separating/retiring Sailors.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Transition-Assistance/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-recruiting-command",
+        name: "Navy Recruiting Command",
+        acronym: "CNRC",
+        aliases: "recruiting officer programs enlisted accessions",
+        category: "Career & Personnel",
+        desc: "Official Commander, Navy Recruiting Command portal and recruiting resources.",
+        url: "https://www.cnrc.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-com",
+        name: "Navy.com",
+        acronym: "",
+        aliases: "Navy.com careers jobs ratings recruiting public site",
+        category: "Career & Personnel",
+        desc: "Public U.S. Navy careers, ratings, benefits, and officer program overview.",
+        url: "https://www.navy.com/?utm_source=mnp%20public"
+      },
+
+      // === TRAINING & EDUCATION ===
+      {
+        id: "navy-elearning",
+        name: "Navy eLearning",
+        acronym: "NEL",
+        aliases: "GMT online courses training certificates cyber awareness",
+        category: "Training & Education",
+        desc: "Complete mandatory GMT, rating courses, and professional development modules online.",
+        url: "https://learning.nel.navy.mil/ELIAASv2p/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "joint-knowledge-online",
+        name: "Joint Knowledge Online",
+        acronym: "JKO",
+        aliases: "joint training SERE anti-terrorism online courses LMS",
+        category: "Training & Education",
+        desc: "Log in to complete online training via the Joint Knowledge Online (JKO) learning management system.",
+        url: "https://jkodirect.jten.mil/Atlas2/page/login/Login.jsf?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "fltmps-ade",
+        name: "Fleet Training Management and Planning System – Cloud",
+        acronym: "FLTMPS",
+        aliases: "FLTMPS ADE cloud readiness GMT completion",
+        category: "Training & Education",
+        desc: "Fleet Training Management and Planning System (ADE cloud endpoint) for command training tracking.",
+        url: "https://fltmps.appsprod.ade.dc3n.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "fltmps-legacy",
+        name: "Fleet Training Management and Planning System – Legacy",
+        acronym: "FLTMPS",
+        aliases: "FLTMPS NTMPSWeb NTMPS legacy training",
+        category: "Training & Education",
+        desc: "NTMPSWeb entry point for Fleet Training Management and Planning System (FLTMPS).",
+        url: "https://ntmpsweb.dc3n.navy.mil/Fltmps/DoDBanner.aspx?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "cantrac",
+        name: "Catalog of Navy Training Courses",
+        acronym: "CANTRAC",
+        aliases: "CANTRAC CETARS A-school C-school course catalog CIN CDP quotas",
+        category: "Training & Education",
+        desc: "Catalog of Navy Training Courses (CETARS) for A/C-school schedules, prerequisites, and CINs.",
+        url: "https://main.prod.cetars.training.navy.mil/cetars/main.html?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mynavy-education",
+        name: "MyNavy Education",
+        acronym: "WebTA",
+        aliases: "Tuition Assistance TA college vouchers education center",
+        category: "Training & Education",
+        desc: "Submit Tuition Assistance (WebTA) requests and manage higher education benefits.",
+        url: "https://myeducation.netc.navy.mil/webta/home.html#nbb?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "navy-college",
+        name: "Navy College",
+        acronym: "NCO",
+        aliases: "Tuition Assistance CLEP DSST degrees virtual education center",
+        category: "Training & Education",
+        desc: "Guidance on Tuition Assistance, academic counseling, degree programs, and credit-by-exam.",
+        url: "https://www.navycollege.navy.mil/index.htm?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-cool",
+        name: "Navy Credentialing Opportunities Online",
+        acronym: "COOL",
+        aliases: "Navy COOL certifications licenses vouchers",
+        category: "Training & Education",
+        desc: "Credentialing Opportunities Online for Navy-funded civilian certifications and licenses.",
+        url: "https://www.cool.osd.mil/usn/index.htm?utm_source=mnp%20public"
+      },
+      {
+        id: "joint-service-transcript",
+        name: "Joint Service Transcript",
+        acronym: "JST",
+        aliases: "college credit ACE transcript military education",
+        category: "Training & Education",
+        desc: "View and send official Joint Service Transcripts translating military training into college credit.",
+        url: "https://jst.doded.mil/jst/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "usmap",
+        name: "United Services Military Apprenticeship Program",
+        acronym: "USMAP",
+        aliases: "USMAP DOL journeyman apprenticeship",
+        category: "Training & Education",
+        desc: "United Services Military Apprenticeship Program for earning Dept. of Labor journeyworker credentials.",
+        url: "https://usmap.osd.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "usncc",
+        name: "U.S. Naval Community College",
+        acronym: "USNCC",
+        aliases: "USNCC associate degree naval studies enlisted education",
+        category: "Training & Education",
+        desc: "Naval-relevant associate degrees and certificates for active-duty enlisted Sailors and Marines.",
+        url: "https://www.usncc.edu/?utm_source=mnp%20public"
+      },
+      {
+        id: "pqs",
+        name: "Personnel Qualification Standards",
+        acronym: "PQS",
+        aliases: "PQS quals watchstation warfare pin ESWS EAWS manuals",
+        category: "Training & Education",
+        desc: "Download official PQS manuals for watchstations, warfare pins, and technical qualifications.",
+        url: "https://www.mnp.navy.mil/group/training-education-qualifications/personnel-qualifications-standards?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "advanced-skills-management",
+        name: "Advanced Skills Management",
+        acronym: "ASM",
+        aliases: "aviation maintenance qualifications training records NMCI",
+        category: "Training & Education",
+        desc: "Track technical qualifications, certifications, and maintenance training readiness (ASM3).",
+        url: "https://asm3.nmci.navy.mil/ASM3/cac?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "netc",
+        name: "Naval Education and Training Command",
+        acronym: "NETC",
+        aliases: "training schools recruit training command",
+        category: "Training & Education",
+        desc: "Official headquarters site for Naval Education and Training Command policies and programs.",
+        url: "https://www.netc.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "netc-commands",
+        name: "Naval Education and Training Command Subordinate Commands",
+        acronym: "NETC",
+        aliases: "NETC learning centers training commands directory schools",
+        category: "Training & Education",
+        desc: "Directory of subordinate NETC learning centers, training commands, and Navy schools.",
+        url: "https://www.netc.navy.mil/Commands/?utm_source=mnp%20public"
+      },
+      {
+        id: "enlisted-leader-development",
+        name: "Enlisted Leader Development",
+        acronym: "ELD",
+        aliases: "NETC ELD FLDC ILDC ALDC CPO leadership courses",
+        category: "Training & Education",
+        desc: "Foundational, Intermediate, and Advanced Leader Development course schedules and curriculum.",
+        url: "https://www.netc.navy.mil/ELD/?utm_source=mnp%20public"
+      },
+      {
+        id: "curriculum-data-management",
+        name: "Curriculum Data Management",
+        acronym: "CDM",
+        aliases: "NETC CDM Navy Learning Stack Salesforce training curriculum",
+        category: "Training & Education",
+        desc: "NETC Navy Learning Stack portal for curriculum management and training data.",
+        url: "https://navy-learning-stack.my.salesforce.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "namts",
+        name: "Navy Afloat Maintenance Training Strategy Portal",
+        acronym: "NAMTS",
+        aliases: "NAMTS NEC maintenance afloat training",
+        category: "Training & Education",
+        desc: "Navy Afloat Maintenance Training Strategy portal for intermediate-level maintenance qualifications.",
+        url: "https://namts.us/?utm_source=mnp%20public"
+      },
+      {
+        id: "toris",
+        name: "Training and Operational Readiness Information Services",
+        acronym: "TORIS",
+        aliases: "TORIS TFOM surface readiness ship training metrics",
+        category: "Training & Education",
+        desc: "Track unit training, operational readiness assessments, and Training Figure of Merit (TFOM).",
+        url: "https://toris.dc3n.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "waypoints",
+        name: "Waypoints",
+        acronym: "CSOD",
+        aliases: "civilian learning DoN Cornerstone training portal",
+        category: "Training & Education",
+        desc: "Department of the Navy enterprise learning platform (Cornerstone) for workforce development.",
+        url: "https://don.csod.com/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "usntps",
+        name: "U.S. Naval Test Pilot School",
+        acronym: "USNTPS",
+        aliases: "NAVAIR Patuxent River Pax River flight test",
+        category: "Training & Education",
+        desc: "Curriculum, selection boards, and program information for U.S. Naval Test Pilot School.",
+        url: "https://www.navair.navy.mil/nawcad/usntps?utm_source=mnp%20public"
+      },
+
+      // === WORKSPACE, IT & DIRECTIVES ===
+      {
+        id: "navy-flank-speed",
+        name: "Navy Flank Speed",
+        acronym: "M365",
+        aliases: "email webmail Outlook Teams OneDrive SharePoint Office 365",
+        category: "Workspace, IT & Directives",
+        desc: "Sign in to Navy Flank Speed Microsoft 365 for webmail (Outlook), Teams, OneDrive, and SharePoint.",
+        url: "https://www.ohome.apps.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "navy-virtual-desktop",
+        name: "Navy Virtual Desktop",
+        acronym: "NVD",
+        aliases: "BYOD personal computer remote workspace portal apps.mil",
+        category: "Workspace, IT & Directives",
+        desc: "Access Navy Virtual Desktop (NVD) portal for secure remote work from personal devices.",
+        url: "https://portal.apps.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "nvd-remote-desktop",
+        name: "Navy Virtual Desktop Web Client",
+        acronym: "NVD Web",
+        aliases: "NVD Remote Desktop Azure WVD web client browser",
+        category: "Workspace, IT & Directives",
+        desc: "Launch the Navy Virtual Desktop directly in your browser via Azure Virtual Desktop Web Client.",
+        url: "https://rdweb.wvd.azure.us/arm/webclient/index.html?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "dod-safe",
+        name: "DoD Secure Access File Exchange",
+        acronym: "SAFE",
+        aliases: "DoD SAFE encrypted file transfer send large files",
+        category: "Workspace, IT & Directives",
+        desc: "Securely send and receive large or CUI/PII encrypted files across DoD and external recipients.",
+        url: "https://safe.apps.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "dots-web-transfer",
+        name: "Defense One-Way Transfer System Web Portal",
+        acronym: "DOTS",
+        aliases: "DOTS cross-domain file transfer NIPR SIPR",
+        category: "Workspace, IT & Directives",
+        desc: "Secure file transfer service via the Defense One-Way Transfer System (DOTS) web portal.",
+        url: "https://dots.dodiis.mil/webtransfer/#/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "nesd",
+        name: "Navy Enterprise Service Desk",
+        acronym: "NESD",
+        aliases: "IT help desk NMCI ticket password Flank Speed support",
+        category: "Workspace, IT & Directives",
+        desc: "Submit and track NMCI, Flank Speed, account, and IT support tickets with NESD.",
+        url: "https://www.nesdnow.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "navy-app-locker",
+        name: "Navy App Locker",
+        acronym: "",
+        aliases: "Apps mobile apps iOS Android PFA calculator rank study",
+        category: "Workspace, IT & Directives",
+        desc: "Download mobile apps supporting the military career lifecycle.",
+        url: "https://www.applocker.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "usn-data-hub",
+        name: "U.S. Navy Data Hub",
+        acronym: "SDO",
+        aliases: "USN OPNAV data analytics Flank Speed SharePoint Jupiter",
+        category: "Workspace, IT & Directives",
+        desc: "OPNAV Senior Data Officer SharePoint hub for Navy enterprise data products and analytics.",
+        url: "https://flankspeed.sharepoint-mil.us/sites/OPNAV_SDO?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "dod-issuances",
+        name: "DoD Issuances",
+        acronym: "DoDI",
+        aliases: "DoDD DoDM directives policy manuals instructions",
+        category: "Workspace, IT & Directives",
+        desc: "View and download DoD issuances (policy documents, forms, and standards).",
+        url: "https://www.esd.whs.mil/Directives/issuances/dodi/?utm_source=mnp%20public"
+      },
+      {
+        id: "don-issuances",
+        name: "Department of the Navy Issuances",
+        acronym: "DONI",
+        aliases: "DoN OPNAVINST SECNAVINST instructions manuals directives",
+        category: "Workspace, IT & Directives",
+        desc: "Search official SECNAV and OPNAV instructions, notices, and Department of the Navy manuals.",
+        url: "https://www.secnav.navy.mil/doni/default.aspx?utm_source=mnp%20public"
+      },
+      {
+        id: "mynavy-hr-references",
+        name: "MyNavy Human Resources References",
+        acronym: "MILPERSMAN",
+        aliases: "MyNavy HR NAVADMIN ALNAV uniform regulations BUPERSINST forms",
+        category: "Workspace, IT & Directives",
+        desc: "Access MILPERSMAN, Uniform Regulations, NAVADMINs, ALNAVs, and MyNavy HR forms.",
+        url: "https://www.mynavyhr.navy.mil/References/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-warfare-library",
+        name: "Navy Warfare Library",
+        acronym: "NWL",
+        aliases: "doctrine NWP NTTP TACMEMO publications",
+        category: "Workspace, IT & Directives",
+        desc: "Official repository for Navy Warfare Publications (NWPs), NTTPs, and tactical doctrine.",
+        url: "https://doctrine.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mnp-cac-free-quickstart",
+        name: "MyNavy Portal Mobile Access QuickStart Guide",
+        acronym: "CAC-Free",
+        aliases: "MNP QuickStart Okta Verify mobile login guide PDF phone setup",
+        category: "Workspace, IT & Directives",
+        desc: "PDF setup guide for accessing MyNavy Portal on mobile devices without a CAC reader.",
+        url: "https://mn3p.navy.mil/documents/197668/7840695/MNP+Quickstart+CAC-Free+for+Mobile+FINAL.pdf/82a315ba-4cea-89ab-0236-d1174ecec74f?t=1765574084599&utm_source=mnp%20public"
+      },
+      {
+        id: "search-quick-links-db",
+        name: "Search Quick Links Database",
+        acronym: "MN3P",
+        aliases: "official MNP quick links directory search",
+        category: "Workspace, IT & Directives",
+        desc: "Official MyNavy Portal backend search page for the full Quick Links database.",
+        url: "https://www.mn3p.navy.mil/web/guest/search?q=&type=com.liferay.object.model.ObjectDefinition%2311047502"
+      },
+
+      // === HEALTH, FITNESS & SAFETY ===
+      {
+        id: "tricare",
+        name: "TRICARE",
+        acronym: "",
+        aliases: "TRICARE health insurance medical dental prescriptions doctors",
+        category: "Health, Fitness & Safety",
+        desc: "Military health care plans, coverage details, pharmacy benefits, and provider directories.",
+        url: "https://tricare.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "mhs-genesis",
+        name: "Military Health System GENESIS Patient Portal",
+        acronym: "MHS GENESIS",
+        aliases: "MHS GENESIS medical records appointments labs prescriptions messaging doctor",
+        category: "Health, Fitness & Safety",
+        desc: "Access electronic health records, book appointments, view lab results, and message providers.",
+        url: "https://www.health.mil/Military-Health-Topics/Technology/MHS-GENESIS?utm_source=mnp%20public"
+      },
+      {
+        id: "bumed",
+        name: "Bureau of Medicine and Surgery",
+        acronym: "BUMED",
+        aliases: "BUMED Navy Medicine MANMED",
+        category: "Health, Fitness & Safety",
+        desc: "Learn about the U.S. Navy Bureau of Medicine and Surgery (BUMED).",
+        url: "https://www.med.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "mynavy-health-quick-links",
+        name: "MyNavy Health Quick Links",
+        acronym: "BUMED",
+        aliases: "BUMED medical links patient resources dental",
+        category: "Health, Fitness & Safety",
+        desc: "Curated BUMED directory of Navy Medicine patient and operational health links.",
+        url: "https://www.med.navy.mil/My-Navy-Health-Quick-Links/?utm_source=mnp%20public"
+      },
+      {
+        id: "eha",
+        name: "Electronic Health Assessment",
+        acronym: "EHA / PHA",
+        aliases: "Periodic Health Assessment PDHA PDHRA medical questionnaire",
+        category: "Health, Fitness & Safety",
+        desc: "Complete your annual Periodic Health Assessment (PHA) and deployment health questionnaires.",
+        url: "https://eha.health.mil/eha?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "mrrs",
+        name: "Medical Readiness Reporting System",
+        acronym: "MRRS",
+        aliases: "MRRS IMR immunizations dental HIV medical readiness",
+        category: "Health, Fitness & Safety",
+        desc: "Track Individual Medical Readiness (IMR), immunizations, dental status, and PHA compliance.",
+        url: "https://mrrs.dc3n.navy.mil/mrrs/secure/welcome.m?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "prims-dashboard",
+        name: "Physical Readiness Information Management System Dashboard",
+        acronym: "PRIMS",
+        aliases: "PRIMS MyNavy Portal MNP PFA PRT BCA Physical Fitness Assessment CFL scores",
+        category: "Health, Fitness & Safety",
+        desc: "View current and historical results of your Physical Fitness Assessment (PFA).",
+        url: "https://www.mnp.navy.mil/group/performance/prims?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "parfq",
+        name: "Physical Activity Risk Factor Questionnaire",
+        acronym: "PARFQ",
+        aliases: "PARFQ MyNavy Portal MNP PFA PRT clearance",
+        category: "Health, Fitness & Safety",
+        desc: "Complete your Physical Activity Risk Factor Questionnaire (PARFQ) prior to each PFA cycle.",
+        url: "https://www.mnp.navy.mil/group/performance/parfq?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "navy-fitness",
+        name: "Navy Fitness",
+        acronym: "NOFFS",
+        aliases: "gym MWR workouts nutrition sports fitness programs",
+        category: "Health, Fitness & Safety",
+        desc: "Navy MWR fitness programs, NOFFS training plans, intramural sports, and wellness resources.",
+        url: "https://www.navyfitness.org/?utm_source=mnp%20public"
+      },
+      {
+        id: "hprc",
+        name: "Human Performance Resources – Total Force Fitness",
+        acronym: "HPRC",
+        aliases: "HPRC CHAMP nutrition sleep supplements",
+        category: "Health, Fitness & Safety",
+        desc: "Evidence-based nutrition, supplement safety, sleep, and performance optimization guidance.",
+        url: "https://hprc-online.org/?utm_source=mnp%20public"
+      },
+      {
+        id: "esams",
+        name: "Enterprise Safety Application Management System",
+        acronym: "ESAMS",
+        aliases: "ESAMS CNIC safety training motorcycle driver improvement mishap",
+        category: "Health, Fitness & Safety",
+        desc: "Log in to the Enterprise Safety Application Management System (ESAMS) to manage Navy safety and health programs.",
+        url: "https://esams.cnic.navy.mil/ESAMS_Gen_2/Login?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "naval-safety-command",
+        name: "Naval Safety Command",
+        acronym: "NAVSAFECOM",
+        aliases: "safety ORM mishaps aviation afloat ashore",
+        category: "Health, Fitness & Safety",
+        desc: "Safety advisories, lessons learned, ORM tools, and mishap prevention from Naval Safety Command.",
+        url: "https://navalsafetycommand.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "rmi-afsas",
+        name: "Risk Management Information System",
+        acronym: "RMI / AFSAS",
+        aliases: "RMI AFSAS NAVSAFECOM mishap reporting hazard safety investigation",
+        category: "Health, Fitness & Safety",
+        desc: "Log in to the RMI/AFSAS system to submit and manage mishap and hazard safety reports.",
+        url: "https://afsas.safety.af.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "rmi-navsafecom",
+        name: "Risk Management Information Overview & Guides",
+        acronym: "RMI",
+        aliases: "RMI NAVSAFECOM mishap reporting help training Naval Safety Command",
+        category: "Health, Fitness & Safety",
+        desc: "Naval Safety Command overview, access instructions, and training resources for RMI.",
+        url: "https://navalsafetycommand.navy.mil/RMI/?utm_source=mnp%20public"
+      },
+      {
+        id: "suicide-prevention",
+        name: "Suicide Prevention",
+        acronym: "988",
+        aliases: "MyNavy HR 988 crisis line mental health help resilience Sailors",
+        category: "Health, Fitness & Safety",
+        desc: "24/7 crisis support links, leadership toolkits, and Navy suicide prevention resources.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/Culture-Resilience/Suicide-Prevention/?utm_source=mnp%20public"
+      },
+
+      // === FAMILY & SUPPORT ===
+      {
+        id: "nfaas",
+        name: "Navy Family Accountability and Assessment System",
+        acronym: "NFAAS",
+        aliases: "disaster muster hurricane emergency accountability check-in",
+        category: "Family & Support",
+        desc: "Account for yourself and family members and request assistance during emergencies or disasters.",
+        url: "https://navyfamily.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "ffsp",
+        name: "Fleet and Family Support Program",
+        acronym: "FFSP",
+        aliases: "CNIC FFSP FFSC counseling relocation deployment family services",
+        category: "Family & Support",
+        desc: "Central CNIC portal for Fleet & Family Support Center counseling, workshops, and family programs.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/?utm_source=mnp%20public"
+      },
+      {
+        id: "military-onesource",
+        name: "Military OneSource",
+        acronym: "MOS",
+        aliases: "free counseling tax filing MilTax relocation childcare spouse",
+        category: "Family & Support",
+        desc: "24/7 DoD support including free confidential counseling, MilTax filing, and family resources.",
+        url: "https://www.militaryonesource.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "military-installations",
+        name: "Military Installations",
+        acronym: "",
+        aliases: "Bases PCS homeport base directory relocation phone numbers",
+        category: "Family & Support",
+        desc: "Visit Military Installations to learn about the military base or homeport for your next duty station.",
+        url: "https://installations.militaryonesource.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "ready-navy",
+        name: "Ready Navy",
+        acronym: "",
+        aliases: "Ready emergency preparedness kit hurricane evacuation plan",
+        category: "Family & Support",
+        desc: "Visit the Ready Navy website to learn about emergency preparedness for yourself and your family.",
+        url: "https://www.ready.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "mwr-digital-library",
+        name: "Morale, Welfare, and Recreation Digital Library",
+        acronym: "MWR",
+        aliases: "MWR ebooks audiobooks Libby Udemy newspapers free learning",
+        category: "Family & Support",
+        desc: "Free DoD access to ebooks, audiobooks, online courses, test prep, and research databases.",
+        url: "https://dodmwrlibraries.org/?utm_source=mnp%20public"
+      },
+      {
+        id: "military-child-care",
+        name: "Military Child Care",
+        acronym: "MCC",
+        aliases: "DoD MCC CDC daycare youth program childcare waitlist",
+        category: "Family & Support",
+        desc: "Search and request care at DoD Child Development Centers (CDCs) and fee-assistance programs.",
+        url: "https://public.militarychildcare.csd.disa.mil/mccu/ui/?utm_source=mnp%20public"
+      },
+      {
+        id: "deployment-readiness-support",
+        name: "Deployment Readiness Support",
+        acronym: "FFSP",
+        aliases: "CNIC FFSP pre-deployment homecoming return reunion family readiness",
+        category: "Family & Support",
+        desc: "Guides and briefs for Sailors and families preparing for deployment and homecoming.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Deployment-Readiness-Support/?utm_source=mnp%20public"
+      },
+      {
+        id: "family-readiness-groups",
+        name: "Family Readiness Groups",
+        acronym: "FRG",
+        aliases: "CNIC FRG command spouses volunteer community",
+        category: "Family & Support",
+        desc: "Resources and guidelines for operating and joining command Family Readiness Groups.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Deployment-Readiness-Support/Family-Readiness-Groups/?utm_source=mnp%20public"
+      },
+      {
+        id: "ombudsman-program",
+        name: "Ombudsman Program",
+        acronym: "CNIC",
+        aliases: "CNIC command liaison family support volunteer",
+        category: "Family & Support",
+        desc: "Training, policy, and resources for Navy Command Ombudsmen and Navy families.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Ombudsman-Program/?utm_source=mnp%20public"
+      },
+      {
+        id: "ombudsman-registry",
+        name: "Ombudsman Registry",
+        acronym: "CNIC",
+        aliases: "CNIC find command ombudsman contact lookup",
+        category: "Family & Support",
+        desc: "Look up your command's official Ombudsman contact information and manage registry records.",
+        url: "https://ombudsmanregistry.cnic.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "efmp-cnic",
+        name: "Exceptional Family Member Program – Family Support",
+        acronym: "EFMP",
+        aliases: "CNIC EFMP special needs medical educational family support",
+        category: "Family & Support",
+        desc: "CNIC Family Support services, case liaisons, and local resources for EFMP families.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Exceptional-Family-Member-Program/?utm_source=mnp%20public"
+      },
+      {
+        id: "efmp-mynavyhr",
+        name: "Exceptional Family Member Program – Policy & Detailing",
+        acronym: "EFMP",
+        aliases: "MyNavy HR EFMP enrollment assignment coordination detailing special needs",
+        category: "Family & Support",
+        desc: "MyNavy HR enrollment policies, assignment coordination, and EFMP administrative guidance.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/Exceptional-Family-Member?utm_source=mnp%20public"
+      },
+      {
+        id: "family-employment-readiness",
+        name: "Family Employment Readiness Program",
+        acronym: "FERP",
+        aliases: "CNIC FERP spouse jobs resume career workshops",
+        category: "Family & Support",
+        desc: "Career counseling, resume reviews, and job search workshops for Navy spouses and family members.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Family-Employment/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-spouse-navigation",
+        name: "Navy Spouse Navigation",
+        acronym: "CNIC",
+        aliases: "CNIC Spouse COMPASS new spouse military life resources",
+        category: "Family & Support",
+        desc: "Dedicated guide to Navy life, relocation, benefits, and community programs for Navy spouses.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Navy-Spouse-Navigation/?utm_source=mnp%20public"
+      },
+      {
+        id: "spouse-licensure-reimbursement",
+        name: "Navy Spouse Licensure Reimbursement",
+        acronym: "MyNavy HR",
+        aliases: "MyNavy HR Spouse PCS professional license certification reimbursement",
+        category: "Family & Support",
+        desc: "Eligibility and reimbursement claim steps for spouse occupational license transfer after a PCS.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/Culture-Resilience/Family-Readiness/Spouse-Licensure/?utm_source=mnp%20public"
+      },
+      {
+        id: "new-parent-support",
+        name: "New Parent Support Home Visitation Program",
+        acronym: "NPSHVP",
+        aliases: "CNIC NPSHVP expectant parents baby newborn parenting classes",
+        category: "Family & Support",
+        desc: "Free home visits, parenting guidance, and support for expectant and new military parents.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Counseling-Advocacy-and-Prevention/New-Parent-Support/?utm_source=mnp%20public"
+      },
+      {
+        id: "emotional-support",
+        name: "Emotional Support",
+        acronym: "FFSP",
+        aliases: "CNIC FFSP counseling mental health stress advocacy prevention",
+        category: "Family & Support",
+        desc: "Clinical counseling, advocacy, and prevention services through Fleet & Family Support.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Counseling-Advocacy-and-Prevention/?utm_source=mnp%20public"
+      },
+      {
+        id: "family-advocacy-program",
+        name: "Family Advocacy Program",
+        acronym: "FAP",
+        aliases: "CNIC FAP domestic abuse prevention safety victim advocacy",
+        category: "Family & Support",
+        desc: "Prevention, victim advocacy, and intervention services supporting safe military families.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Counseling-Advocacy-and-Prevention/Family-Advocacy-Program/?utm_source=mnp%20public"
+      },
+      {
+        id: "sapr",
+        name: "Sexual Assault Prevention and Response",
+        acronym: "SAPR",
+        aliases: "CNIC SAPR Safe Helpline SARC victim advocate reporting",
+        category: "Family & Support",
+        desc: "Confidential SAPR support, reporting options, and prevention resources via CNIC.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Sexual-Assault-Prevention-and-Response-SAPR/?utm_source=mnp%20public"
+      },
+      {
+        id: "culture-force-resilience",
+        name: "Culture and Force Resilience",
+        acronym: "N17",
+        aliases: "MyNavy HR N17 resilience hazing behavioral health family readiness",
+        category: "Family & Support",
+        desc: "MyNavy HR programs covering Sailor resilience, behavioral health, and command culture.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/Culture-Resilience/?utm_source=mnp%20public"
+      },
+      {
+        id: "equal-opportunity",
+        name: "Equal Opportunity",
+        acronym: "CMEO",
+        aliases: "MyNavy HR CMEO DEOCS command climate harassment EO policy",
+        category: "Family & Support",
+        desc: "Command Managed Equal Opportunity (CMEO) policies, training, and climate assessment resources.",
+        url: "https://www.mynavyhr.navy.mil/Support-Services/Culture-Resilience/Equal-Opportunity/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-wounded-warrior",
+        name: "Navy Wounded Warrior",
+        acronym: "NWW",
+        aliases: "CNIC NWW Safe Harbor injured ill adaptive sports recovery",
+        category: "Family & Support",
+        desc: "Non-medical care coordination and adaptive recovery support for seriously wounded or ill Sailors.",
+        url: "https://www.navywoundedwarrior.com/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-gold-star",
+        name: "Navy Gold Star Program",
+        acronym: "CNIC",
+        aliases: "CNIC Gold Star surviving families fallen Sailor casualty support",
+        category: "Family & Support",
+        desc: "Long-term casualty assistance, remembrance, and support for surviving Navy Gold Star families.",
+        url: "https://www.navygoldstar.com/?utm_source=mnp%20public"
+      },
+      {
+        id: "emergency-response-cnic",
+        name: "Emergency Response",
+        acronym: "FFSP",
+        aliases: "CNIC FFSP disaster relief evacuation family emergency",
+        category: "Family & Support",
+        desc: "Fleet & Family Support emergency response, evacuation assistance, and crisis coordination.",
+        url: "https://ffr.cnic.navy.mil/Family-Readiness/Fleet-And-Family-Support-Program/Work-and-Family-Life/Emergency-Response/?utm_source=mnp%20public"
+      },
+
+      // === NAVY RESERVE ===
+      {
+        id: "us-navy-reserve",
+        name: "U.S. Navy Reserve",
+        acronym: "USNR",
+        aliases: "SELRES TAR reservist public site",
+        category: "Navy Reserve",
+        desc: "View information and resources supporting United States Navy Reserve Sailors and their families.",
+        url: "https://www.navyreserve.navy.mil/?utm_source=mnp%20public"
+      },
+      {
+        id: "navy-reserve-homeport",
+        name: "Navy Reserve Homeport",
+        acronym: "NRH",
+        aliases: "NRC NOSC SELRES intranet portal reserve",
+        category: "Navy Reserve",
+        desc: "Central CAC-enabled Navy Reserve intranet portal for notices, NRCs, and reserve applications.",
+        url: "https://nrh.navyreserve.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "nrows",
+        name: "Navy Reserve Order Writing System",
+        acronym: "NROWS",
+        aliases: "AT ADT IDTT reserve orders travel",
+        category: "Navy Reserve",
+        desc: "Log in to create, modify or cancel orders in the Navy Reserve Order Writing System (NROWS).",
+        url: "https://nrows.dc3n.navy.mil/nrows/secure/login.jsp?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "nrrm",
+        name: "Navy Reserve Readiness Module",
+        acronym: "NRRM",
+        aliases: "reserve readiness mobilization medical admin compliance",
+        category: "Navy Reserve",
+        desc: "Monitor individual and unit Navy Reserve mobilization and administrative readiness.",
+        url: "https://nrrm.nrre.navy.mil/Nrrm.Web/Modules/DoDWarning/Warning.aspx?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "rfmt",
+        name: "Reserve Force Manpower Tools",
+        acronym: "RFMT",
+        aliases: "billets reserve assignments APPLY TRUIC UMUIC",
+        category: "Navy Reserve",
+        desc: "Manage Navy Reserve billets, unit assignments, and force manpower readiness.",
+        url: "https://rfmt.private.navyreserve.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "zipserve",
+        name: "ZipServe",
+        acronym: "",
+        aliases: "ZipServe ADOS ADSWA mobilization volunteer reserve opportunities",
+        category: "Navy Reserve",
+        desc: "Browse and apply for voluntary active-duty support (ADOS/mobilization) opportunities for Reservists.",
+        url: "https://locker.private.navyreserve.navy.mil/zipserve/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "yellow-ribbon",
+        name: "Yellow Ribbon Reintegration Program",
+        acronym: "YRRP",
+        aliases: "Reserve Guard deployment family reintegration events",
+        category: "Navy Reserve",
+        desc: "DoD deployment cycle support events and resources for Reserve and National Guard families.",
+        url: "https://www.yellowribbon.mil/?utm_source=mnp%20public"
+      },
+
+      // === FLEET & OPERATIONAL TOOLS ===
+      {
+        id: "atg-toolbox",
+        name: "Afloat Training Group Toolbox",
+        acronym: "ATG",
+        aliases: "ATG CNSF surface ships inspections assessments Intelink",
+        category: "Fleet & Operational Tools",
+        desc: "Afloat Training Group (CNSF) checklists, assessment guides, and surface readiness resources.",
+        url: "https://intelshare.intelink.gov/sites/ATGToolbox/_layouts/15/start.aspx#/SitePages/Home.aspx?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "insurv-flankspeed",
+        name: "Board of Inspection and Survey – Flank Speed",
+        acronym: "INSURV",
+        aliases: "INSURV ship inspection SharePoint Flank Speed",
+        category: "Fleet & Operational Tools",
+        desc: "Board of Inspection and Survey (INSURV) checklists and guidance on Flank Speed SharePoint.",
+        url: "https://flankspeed.sharepoint-mil.us/sites/USFF-INSURV-HQ/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "insurv-ships",
+        name: "Board of Inspection and Survey – Ships",
+        acronym: "INSURV",
+        aliases: "INSURV Intelink afloat ship inspection",
+        category: "Fleet & Operational Tools",
+        desc: "IntelShare INSURV portal tailored for afloat units preparing for ship inspections.",
+        url: "https://intelshare.intelink.gov/sites/INSURV/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "one-touch",
+        name: "One Touch Support",
+        acronym: "NAVSUP",
+        aliases: "NAVSUP OTS supply parts NSN NIIN logistics requisition inventory",
+        category: "Fleet & Operational Tools",
+        desc: "NAVSUP One Touch Support for NSN/NIIN lookup, parts availability, and supply status.",
+        url: "https://onetouch.nag.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "pmsmis",
+        name: "Planned Maintenance System Management Information System",
+        acronym: "PMSMIS",
+        aliases: "PMSMIS NAVSEA 3M MRC feedback reports",
+        category: "Fleet & Operational Tools",
+        desc: "NAVSEA Planned Maintenance System Management Information System (3M/PMS).",
+        url: "https://pmsmis.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "sailor-navwar",
+        name: "Situational Awareness and Integrated Logistics/Operational Readiness",
+        acronym: "SAILOR",
+        aliases: "SAILOR NAVWAR C4I IT readiness ashore afloat",
+        category: "Fleet & Operational Tools",
+        desc: "NAVWAR Situational Awareness & Integrated Logistics/Operational Readiness portal.",
+        url: "https://sailor.navy.mil/?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "sharp-cnaf",
+        name: "Sierra Hotel Aviation Readiness Program",
+        acronym: "SHARP",
+        aliases: "SHARP CNAF flight hours squadron aviation readiness",
+        category: "Fleet & Operational Tools",
+        desc: "Sierra Hotel Aviation Readiness Program (CNAF) for naval aviation readiness and flight tracking.",
+        url: "https://sharp.navsea.cloud.navy.mil/signin.html?utm_source=mnp%20public",
+        cac: true
+      },
+      {
+        id: "techsolutions",
+        name: "TechSolutions",
+        acronym: "ONR",
+        aliases: "ONR Office of Naval Research fleet innovation prototype request",
+        category: "Fleet & Operational Tools",
+        desc: "Submit fleet operational technology gaps for rapid ONR prototyping and engineering solutions.",
+        url: "https://www.onr.navy.mil/techsolutions/?utm_source=mnp%20public"
+      }
+    ];
+
+    // === STATE & STORAGE ===
+    const STORAGE_KEYS = {
+      pins: "mnql_pins_v1",
+      pinsInit: "mnql_pins_initialized_v1",
+      theme: "mnql_theme_v1",
+      view: "mnql_view_v1"
+    };
+
+    const state = {
+      query: "",
+      category: "ALL",
+      view: loadJson(STORAGE_KEYS.view, "grouped"),
+      pins: [],
+      kbIndex: -1
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota / private mode errors
+      }
+    }
+
+    function initPins() {
+      const initialized = localStorage.getItem(STORAGE_KEYS.pinsInit);
+      if (!initialized) {
+        state.pins = [...DEFAULT_PIN_IDS];
+        saveJson(STORAGE_KEYS.pins, state.pins);
+        try { localStorage.setItem(STORAGE_KEYS.pinsInit, "1"); } catch {}
+      } else {
+        state.pins = loadJson(STORAGE_KEYS.pins, []);
+      }
+    }
+
+    function getAllLinks() {
+      return OFFICIAL_LINKS;
+    }
+
+    function getDomain(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        return url;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const tokens = query.trim().split(/\s+/).filter(t => t.length >= 2);
+      if (!tokens.length) return safe;
+      const escapedTokens = tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(`(${escapedTokens.join("|")})`, "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    // === THEME ===
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const label = document.getElementById("themeLabel");
+      const icon = document.getElementById("themeIcon");
+      if (theme === "dark") {
+        label.textContent = "Light";
+        icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+      } else {
+        label.textContent = "Dark";
+        icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+      saveJson(STORAGE_KEYS.theme, theme);
+    }
+
+    function initTheme() {
+      const saved = loadJson(STORAGE_KEYS.theme, null);
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    // === TOAST ===
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    // === SEARCH & FILTER ===
+    function matchesQuery(link, rawQuery) {
+      if (!rawQuery.trim()) return { match: true, score: 0 };
+      const tokens = rawQuery.trim().toLowerCase().split(/\s+/);
+      const name = link.name.toLowerCase();
+      const acronym = (link.acronym || "").toLowerCase();
+      const aliases = (link.aliases || "").toLowerCase();
+      const desc = (link.desc || "").toLowerCase();
+      const cat = link.category.toLowerCase();
+      const haystack = `${name} ${acronym} ${aliases} ${desc} ${cat}`;
+
+      let score = 0;
+      for (const tok of tokens) {
+        if (!haystack.includes(tok)) return { match: false, score: 0 };
+        if (acronym === tok) score += 100;
+        else if (name.startsWith(tok)) score += 60;
+        else if (acronym.includes(tok)) score += 50;
+        else if (name.includes(tok)) score += 35;
+        else if (aliases.includes(tok)) score += 20;
+        else score += 5;
+      }
+      return { match: true, score };
+    }
+
+    function getFilteredLinks() {
+      const all = getAllLinks();
+      const pinSet = new Set(state.pins);
+      const results = [];
+      for (const link of all) {
+        if (state.category === "PINNED" && !pinSet.has(link.id)) continue;
+        if (state.category !== "ALL" && state.category !== "PINNED" && link.category !== state.category) continue;
+        const { match, score } = matchesQuery(link, state.query);
+        if (match) results.push({ link, score });
+      }
+      if (state.query.trim()) {
+        results.sort((a, b) => b.score - a.score || a.link.name.localeCompare(b.link.name));
+      } else {
+        results.sort((a, b) => a.link.name.localeCompare(b.link.name));
+      }
+      return results.map(r => r.link);
+    }
+
+    // === INTERACTIONS ===
+    function openLink(link) {
+      window.open(link.url, "_blank", "noopener,noreferrer");
+    }
+
+    function togglePin(id) {
+      const idx = state.pins.indexOf(id);
+      const item = getAllLinks().find(l => l.id === id);
+      if (idx >= 0) {
+        state.pins.splice(idx, 1);
+        showToast(`Unpinned ${item ? item.name : "link"}`);
+      } else {
+        state.pins.push(id);
+        showToast(`Pinned ${item ? item.name : "link"}`);
+      }
+      saveJson(STORAGE_KEYS.pins, state.pins);
+      renderAll();
+    }
+
+    async function copyUrl(url, name) {
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(`Copied URL for ${name}`);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`Copied URL for ${name}`);
+      }
+    }
+
+    // === RENDERERS ===
+    const ICONS = {
+      pinFilled: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
+      pinOutline: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
+      pinSmall: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
+      copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--lock-stroke)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 11V7a4.5 4.5 0 0 1 9 0v4"/><rect x="4" y="11" width="16" height="10" rx="2" fill="var(--lock-fill)"/></svg>`
+    };
+
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      const all = getAllLinks();
+      const counts = new Map();
+      for (const l of all) {
+        counts.set(l.category, (counts.get(l.category) || 0) + 1);
+      }
+
+      const pills = [
+        { key: "ALL", label: "All Links", icon: "", count: all.length, cls: "" },
+        { key: "PINNED", label: "Pinned", icon: ICONS.pinSmall, count: state.pins.length, cls: "pill-pin" },
+        ...CATEGORIES.map(c => ({ key: c, label: c, icon: "", count: counts.get(c) || 0, cls: "" }))
+      ];
+
+      container.innerHTML = pills.map(p => `
+        <button type="button" class="pill ${p.cls} ${state.category === p.key ? "active" : ""}" data-cat="${escapeHtml(p.key)}">
+          ${p.icon}<span>${escapeHtml(p.label)}</span>
+          <span class="pill-count">${p.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderQuickPanel() {
+      const panel = document.getElementById("quickPanel");
+      const showPanel = !state.query.trim() && state.category !== "PINNED";
+      const linkMap = new Map(getAllLinks().map(l => [l.id, l]));
+      const pinnedItems = state.pins.map(id => linkMap.get(id)).filter(Boolean);
+
+      if (!showPanel || !pinnedItems.length) {
+        panel.hidden = true;
+        return;
+      }
+
+      panel.hidden = false;
+      panel.innerHTML = `
+        <div class="quick-panel-head">
+          <div class="quick-panel-title">
+            <span>Pinned</span>
+          </div>
+        </div>
+        <div class="pinned-grid">
+          ${pinnedItems.map(item => `
+            <div class="pin-tile" title="${escapeHtml(item.desc || item.name)}">
+              <a class="pin-tile-main" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-open-id="${escapeHtml(item.id)}">
+                <div class="pin-tile-name">${escapeHtml(item.name)}</div>
+                <div class="pin-tile-sub">${escapeHtml(item.acronym ? `${item.acronym} · ${getDomain(item.url)}` : getDomain(item.url))}</div>
+              </a>
+              <button type="button" class="pin-tile-unpin" data-pin-id="${escapeHtml(item.id)}" title="Unpin" aria-label="Unpin ${escapeHtml(item.name)}">
+                ${ICONS.pinFilled}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderCard(link, pinSet, showCategoryBadge) {
+      const isPinned = pinSet.has(link.id);
+      const q = state.query;
+      const domain = getDomain(link.url);
+      return `
+        <article class="link-card ${isPinned ? "pinned" : ""}" data-card-id="${escapeHtml(link.id)}" data-url="${escapeHtml(link.url)}" tabindex="0" role="link" aria-label="Open ${escapeHtml(link.name)}">
+          <div class="card-top">
+            <div class="card-title-group">
+              <a class="card-title" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" data-open-id="${escapeHtml(link.id)}">${highlightText(link.name, q)}</a>
+              ${link.acronym ? `<span class="acronym-tag">${highlightText(link.acronym, q)}</span>` : ""}
+            </div>
+            <div class="card-actions">
+              ${link.cac ? `<span class="cac-lock" data-tooltip="CAC required" aria-label="CAC required">${ICONS.lock}</span>` : ""}
+              <button type="button" class="icon-btn ${isPinned ? "pinned-btn" : ""}" data-pin-id="${escapeHtml(link.id)}" title="${isPinned ? "Unpin" : "Pin to top"}" aria-label="${isPinned ? "Unpin" : "Pin"} ${escapeHtml(link.name)}" aria-pressed="${isPinned}">
+                ${isPinned ? ICONS.pinFilled : ICONS.pinOutline}
+              </button>
+            </div>
+          </div>
+          <p class="card-desc">${highlightText(link.desc || "Official Navy / DoD web resource.", q)}</p>
+          <div class="card-foot">
+            <span class="domain-pill" title="${escapeHtml(link.url)}">${escapeHtml(domain)}</span>
+            <span class="card-foot-right">
+              ${showCategoryBadge ? `<span class="cat-mini">${escapeHtml(link.category)}</span>` : ""}
+              <button type="button" class="icon-btn card-foot-copy" data-copy-id="${escapeHtml(link.id)}" title="Copy URL" aria-label="Copy URL for ${escapeHtml(link.name)}">
+                ${ICONS.copy}
+              </button>
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListRow(link, pinSet) {
+      const isPinned = pinSet.has(link.id);
+      const q = state.query;
+      const domain = getDomain(link.url);
+      return `
+        <div class="list-row ${isPinned ? "pinned" : ""}" data-card-id="${escapeHtml(link.id)}" data-url="${escapeHtml(link.url)}" tabindex="0" role="link" aria-label="Open ${escapeHtml(link.name)}">
+          <div class="list-title-cell">
+            <a class="list-title" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" data-open-id="${escapeHtml(link.id)}">${highlightText(link.name, q)}</a>
+            ${link.acronym ? `<span class="acronym-tag">${highlightText(link.acronym, q)}</span>` : ""}
+          </div>
+          <div class="list-desc" title="${escapeHtml(link.desc || "")}">${highlightText(link.desc || "", q)}</div>
+          <div class="list-domain" title="${escapeHtml(link.url)}">${escapeHtml(domain)}</div>
+          <div class="list-actions">
+            <button type="button" class="icon-btn" data-copy-id="${escapeHtml(link.id)}" title="Copy URL" aria-label="Copy URL">
+              ${ICONS.copy}
+            </button>
+            <span class="cac-lock" ${link.cac ? 'data-tooltip="CAC required" aria-label="CAC required"' : 'aria-hidden="true"'}>${link.cac ? ICONS.lock : ""}</span>
+            <button type="button" class="icon-btn ${isPinned ? "pinned-btn" : ""}" data-pin-id="${escapeHtml(link.id)}" title="${isPinned ? "Unpin" : "Pin to top"}" aria-label="${isPinned ? "Unpin" : "Pin"} ${escapeHtml(link.name)}">
+              ${isPinned ? ICONS.pinFilled : ICONS.pinOutline}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDirectory() {
+      const root = document.getElementById("linksRoot");
+      const azBar = document.getElementById("azBar");
+      const countEl = document.getElementById("resultsCount");
+      const links = getFilteredLinks();
+      const pinSet = new Set(state.pins);
+      state.kbIndex = -1;
+
+      const totalCount = getAllLinks().length;
+      if (state.query.trim()) {
+        countEl.innerHTML = `Showing <strong>${links.length}</strong> ${links.length === 1 ? "result" : "results"} for “${escapeHtml(state.query.trim())}”${state.category !== "ALL" ? ` in <strong>${escapeHtml(state.category === "PINNED" ? "Pinned" : state.category)}</strong>` : ""}`;
+      } else if (state.category === "PINNED") {
+        countEl.innerHTML = `Showing <strong>${links.length}</strong> pinned ${links.length === 1 ? "link" : "links"}`;
+      } else if (state.category !== "ALL") {
+        countEl.innerHTML = `Showing <strong>${links.length}</strong> links in <strong>${escapeHtml(state.category)}</strong>`;
+      } else {
+        countEl.innerHTML = `Showing all <strong>${totalCount}</strong> quick links`;
+      }
+
+      if (!links.length) {
+        azBar.hidden = true;
+        root.innerHTML = `
+          <div class="empty-state">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <h3>No matching links found</h3>
+            <p>${state.category === "PINNED" && !state.query.trim()
+              ? "You haven't pinned any links yet. Switch to All Links and click the pin icon on your favorites."
+              : "Try a different title, acronym, or keyword, or clear your filter."}</p>
+            <button type="button" class="btn-primary" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      // If searching, show flat relevance-ranked results
+      if (state.query.trim()) {
+        azBar.hidden = true;
+        if (state.view === "list") {
+          root.innerHTML = `<div class="cards-list">${links.map(l => renderListRow(l, pinSet)).join("")}</div>`;
+        } else {
+          root.innerHTML = `<div class="cards-grid">${links.map(l => renderCard(l, pinSet, true)).join("")}</div>`;
+        }
+        return;
+      }
+
+      // View: A-Z
+      if (state.view === "az") {
+        const groups = new Map();
+        for (const l of links) {
+          const ch = l.name.charAt(0).toUpperCase();
+          const letter = /[A-Z]/.test(ch) ? ch : "#";
+          if (!groups.has(letter)) groups.set(letter, []);
+          groups.get(letter).push(l);
+        }
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        azBar.hidden = false;
+        azBar.innerHTML = alphabet.map(letter => `
+          <a class="az-btn ${groups.has(letter) ? "" : "disabled"}" href="#letter-${letter}">${letter}</a>
+        `).join("");
+
+        root.innerHTML = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([letter, items]) => `
+          <section class="section-group" id="letter-${letter}">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <span class="section-dot"></span>
+                <h2 class="section-title">${letter}</h2>
+              </div>
+            </div>
+            <div class="cards-grid">${items.map(l => renderCard(l, pinSet, state.category === "ALL" || state.category === "PINNED")).join("")}</div>
+          </section>
+        `).join("");
+        return;
+      }
+
+      // View: Compact List
+      if (state.view === "list") {
+        azBar.hidden = true;
+        if (state.category === "ALL") {
+          const cats = CATEGORIES;
+          const byCat = new Map();
+          for (const l of links) {
+            if (!byCat.has(l.category)) byCat.set(l.category, []);
+            byCat.get(l.category).push(l);
+          }
+          root.innerHTML = cats.filter(c => byCat.has(c)).map(cat => `
+            <section class="section-group">
+              <div class="section-header">
+                <div class="section-title-wrap">
+                  <span class="section-dot"></span>
+                  <h2 class="section-title">${escapeHtml(cat)}</h2>
+                </div>
+              </div>
+              <div class="cards-list">${byCat.get(cat).map(l => renderListRow(l, pinSet)).join("")}</div>
+            </section>
+          `).join("");
+        } else {
+          root.innerHTML = `<div class="cards-list">${links.map(l => renderListRow(l, pinSet)).join("")}</div>`;
+        }
+        return;
+      }
+
+      // View: Grouped by Category (default)
+      azBar.hidden = true;
+      if (state.category !== "ALL") {
+        root.innerHTML = `<div class="cards-grid">${links.map(l => renderCard(l, pinSet, state.category === "PINNED")).join("")}</div>`;
+        return;
+      }
+
+      const cats = CATEGORIES;
+      const byCat = new Map();
+      for (const l of links) {
+        if (!byCat.has(l.category)) byCat.set(l.category, []);
+        byCat.get(l.category).push(l);
+      }
+
+      root.innerHTML = cats.filter(c => byCat.has(c)).map(cat => `
+        <section class="section-group">
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <span class="section-dot"></span>
+              <h2 class="section-title">${escapeHtml(cat)}</h2>
+            </div>
+          </div>
+          <div class="cards-grid">${byCat.get(cat).map(l => renderCard(l, pinSet, false)).join("")}</div>
+        </section>
+      `).join("");
+    }
+
+    function syncViewButtons() {
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.view);
+      });
+    }
+
+    function renderAll() {
+      syncViewButtons();
+      renderCategoryPills();
+      renderQuickPanel();
+      renderDirectory();
+    }
+
+    // === EVENT WIRING ===
+    function bindEvents() {
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        clearBtn.classList.toggle("visible", state.query.length > 0);
+        renderQuickPanel();
+        renderDirectory();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.query = "";
+        clearBtn.classList.remove("visible");
+        renderQuickPanel();
+        renderDirectory();
+        searchInput.focus();
+      });
+
+      // Category pills
+      document.getElementById("categoryPills").addEventListener("click", e => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        state.category = pill.dataset.cat;
+        renderAll();
+      });
+
+      // View switcher
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.view = btn.dataset.view;
+          saveJson(STORAGE_KEYS.view, state.view);
+          renderAll();
+        });
+      });
+
+      // Delegated clicks inside main
+      document.querySelector("main").addEventListener("click", e => {
+        if (e.target.closest("#resetFiltersBtn")) {
+          state.query = "";
+          state.category = "ALL";
+          searchInput.value = "";
+          clearBtn.classList.remove("visible");
+          renderAll();
+          return;
+        }
+
+        const pinBtn = e.target.closest("[data-pin-id]");
+        if (pinBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          togglePin(pinBtn.dataset.pinId);
+          return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-id]");
+        if (copyBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const item = getAllLinks().find(l => l.id === copyBtn.dataset.copyId);
+          if (item) copyUrl(item.url, item.name);
+          return;
+        }
+
+        const anchor = e.target.closest("a[data-open-id]");
+        if (anchor) {
+          return;
+        }
+
+        const card = e.target.closest("[data-card-id]");
+        if (card) {
+          const item = getAllLinks().find(l => l.id === card.dataset.cardId);
+          if (item) openLink(item);
+        }
+      });
+
+      // Enter key on focused card
+      document.getElementById("linksRoot").addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest("[data-card-id]");
+          if (card && !e.target.closest("button, a")) {
+            e.preventDefault();
+            const item = getAllLinks().find(l => l.id === card.dataset.cardId);
+            if (item) openLink(item);
+          }
+        }
+      });
+
+      // Global keyboard shortcuts
+      document.addEventListener("keydown", e => {
+        const tag = document.activeElement?.tagName;
+        const inModal = Boolean(document.querySelector("dialog[open]"));
+        if (inModal) return;
+
+        if ((e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+          return;
+        }
+
+        if (e.key === "Escape") {
+          if (state.query) {
+            searchInput.value = "";
+            state.query = "";
+            clearBtn.classList.remove("visible");
+            renderQuickPanel();
+            renderDirectory();
+          } else if (document.activeElement === searchInput) {
+            searchInput.blur();
+          }
+          return;
+        }
+
+        if (document.activeElement === searchInput && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter")) {
+          const cards = [...document.querySelectorAll("#linksRoot [data-card-id]")];
+          if (!cards.length) return;
+
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            state.kbIndex = Math.min(cards.length - 1, state.kbIndex + 1);
+            updateKbHighlight(cards);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            state.kbIndex = Math.max(0, state.kbIndex - 1);
+            updateKbHighlight(cards);
+          } else if (e.key === "Enter") {
+            const targetCard = state.kbIndex >= 0 ? cards[state.kbIndex] : (cards.length === 1 ? cards[0] : null);
+            if (targetCard) {
+              e.preventDefault();
+              const item = getAllLinks().find(l => l.id === targetCard.dataset.cardId);
+              if (item) openLink(item);
+            }
+          }
+        }
+      });
+
+      function updateKbHighlight(cards) {
+        cards.forEach((el, i) => el.classList.toggle("kb-active", i === state.kbIndex));
+        if (cards[state.kbIndex]) {
+          cards[state.kbIndex].scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+
+      // Theme toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // Modals
+      const settingsModal = document.getElementById("settingsModal");
+
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        settingsModal.showModal();
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.closest("dialog").close();
+        });
+      });
+
+      settingsModal.addEventListener("click", e => {
+        if (e.target === settingsModal) settingsModal.close();
+      });
+
+      // Backup / Import / Reset
+      document.getElementById("exportConfigBtn").addEventListener("click", () => {
+        const payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          pins: state.pins
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "mynavy-quicker-links-backup.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast("Exported backup JSON");
+      });
+
+      const fileInput = document.getElementById("importFileInput");
+      document.getElementById("importConfigBtn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed.pins)) {
+            state.pins = parsed.pins;
+            saveJson(STORAGE_KEYS.pins, state.pins);
+          }
+          renderAll();
+          settingsModal.close();
+          showToast("Imported pinned links");
+        } catch {
+          showToast("Invalid backup JSON file");
+        }
+        fileInput.value = "";
+      });
+
+      document.getElementById("resetPinsBtn").addEventListener("click", () => {
+        state.pins = [...DEFAULT_PIN_IDS];
+        saveJson(STORAGE_KEYS.pins, state.pins);
+        renderAll();
+        showToast("Restored default starter pins");
+      });
+    }
+
+    // === BOOT ===
+    initTheme();
+    initPins();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
